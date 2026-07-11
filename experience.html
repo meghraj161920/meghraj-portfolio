@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Experience | Meghraj Hamade</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-deep: #0a0e1a;
+      --bg-card: rgba(255, 255, 255, 0.03);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --primary: #00d4ff;
+      --secondary: #7c3aed;
+      --accent: #10b981;
+      --warning: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gradient-1: linear-gradient(135deg, #00d4ff 0%, #7c3aed 100%);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-deep);
+      color: var(--text);
+      padding-top: 80px;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-deep);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 4px;
+    }
+
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: var(--gradient-1);
+      z-index: 9999;
+      width: 0%;
+    }
+
+    .navbar {
+      background: rgba(10, 14, 26, 0.9) !important;
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 1rem 0;
+    }
+
+    .navbar-brand {
+      font-family: 'Space Grotesk';
+      font-weight: 800;
+      font-size: 1.6rem;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-link {
+      color: var(--muted) !important;
+      font-weight: 500;
+      margin: 0 0.4rem;
+      padding: 0.5rem 1rem !important;
+      border-radius: 8px;
+      transition: all 0.3s;
+      font-size: 0.9rem;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--primary) !important;
+      background: rgba(0, 212, 255, 0.1);
+    }
+
+    .page-header {
+      padding: 100px 0 80px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.05) 0%, transparent 100%);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .page-header h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -2px;
+      margin-bottom: 1rem;
+    }
+
+    .page-header p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-block;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 1rem;
+    }
+
+    .exp-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 2.5rem;
+      transition: all 0.4s;
+      margin-bottom: 2rem;
+    }
+
+    .exp-card:hover {
+      border-color: rgba(0, 212, 255, 0.3);
+      transform: translateX(10px);
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .exp-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .exp-company {
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .exp-badge {
+      background: rgba(0, 212, 255, 0.1);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      color: var(--primary);
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .exp-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .exp-list li {
+      color: var(--muted);
+      padding-left: 1.8rem;
+      position: relative;
+      margin-bottom: 0.8rem;
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    .exp-list li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .achievement-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .ach-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 1.8rem;
+      text-align: center;
+      transition: all 0.4s;
+    }
+
+    .ach-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+
+    .ach-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .ach-num {
+      font-family: 'Space Grotesk';
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--warning);
+    }
+
+    .ach-label {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+    }
+
+    .mermaid-box {
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    footer {
+      background: rgba(255, 255, 255, 0.02);
+      border-top: 1px solid var(--glass-border);
+      padding: 80px 0 30px;
+      margin-top: 80px;
+    }
+
+    .footer-brand {
+      font-family: 'Space Grotesk';
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .footer-desc {
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 350px;
+    }
+
+    .footer-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-links a {
+      display: block;
+      color: var(--muted);
+      text-decoration: none;
+      margin-bottom: 0.8rem;
+      transition: all 0.3s;
+      font-size: 0.95rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+      transform: translateX(5px);
+    }
+
+    .social-glow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      color: var(--muted);
+      font-size: 1.2rem;
+      margin-right: 0.8rem;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+
+    .social-glow:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(0, 212, 255, 0.3);
+    }
+
+    .copyright {
+      border-top: 1px solid var(--glass-border);
+      margin-top: 60px;
+      padding-top: 30px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="scroll-progress"></div>
+
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">MH.</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link active" href="experience.html">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="skills.html">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="testimonials.html">Testimonials</a></li>
+          <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <h1 data-aos="fade-up">Professional Experience</h1>
+      <p data-aos="fade-up" data-aos-delay="100">A detailed look at my career trajectory, responsibilities, and
+        measurable impact.</p>
+    </div>
+  </div>
+
+  <!-- Experience Cards -->
+  <section style="padding: 80px 0;">
+    <div class="container">
+      <div class="section-header mb-5" data-aos="fade-up">
+        <span class="section-label">Work History</span>
+        <h2 style="font-size: 2.5rem; font-weight: 800; letter-spacing: -1px;">Roles & Responsibilities</h2>
+      </div>
+
+      <!-- Current Role -->
+      <div class="exp-card" data-aos="fade-up">
+        <div class="exp-header">
+          <div>
+            <div class="exp-title">IT Trainer & Curriculum Developer</div>
+            <div class="exp-company"><i class="bi bi-building me-2"></i>[Institute Name], Pune</div>
+          </div>
+          <div class="exp-badge"><i class="bi bi-calendar3 me-2"></i>Mar 2025 – Present</div>
+        </div>
+        <ul class="exp-list">
+          <li>Deliver classroom and hands-on training to <strong>100+ students</strong> in full-stack web technologies
+            (HTML, CSS, JS, PHP, MySQL, Python, MongoDB, Django)</li>
+          <li>Designed curriculum modules, coding exercises, and real-world projects for student portfolios</li>
+          <li>Improved student placement readiness by structuring interview-prep sessions and mock coding tests</li>
+          <li>Built internal curriculum projects using PHP, MySQL, Django, and JavaScript to demonstrate
+            industry-standard practices</li>
+          <li>Maintained GitHub repositories documenting iterative development for student reference</li>
+          <li>Conducted one-on-one mentoring sessions for struggling students, resulting in 85% course completion rate
+          </li>
+        </ul>
+      </div>
+
+      <!-- Previous Role -->
+      <div class="exp-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="exp-header">
+          <div>
+            <div class="exp-title">B2B Research & Data Operations Associate</div>
+            <div class="exp-company"><i class="bi bi-building me-2"></i>[Company Name], Pune</div>
+          </div>
+          <div class="exp-badge"
+            style="background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.2); color: var(--accent);">
+            <i class="bi bi-calendar3 me-2"></i>2021 – 2024
+          </div>
+        </div>
+        <ul class="exp-list">
+          <li>Managed lead research, data enrichment, and CRM hygiene for B2B sales campaigns using LinkedIn and Excel
+          </li>
+          <li>Cleaned and structured <strong>10,000+ prospect records</strong>, improving database accuracy and sales
+            targeting</li>
+          <li>Developed strong process discipline, attention to detail, and cross-functional communication with sales
+            teams</li>
+          <li>Automated data workflows using Excel formulas and basic scripting, reducing manual processing time by 30%
+          </li>
+          <li>Collaborated with cross-functional teams to deliver structured datasets for CRM integration</li>
+          <li>Created weekly reports and dashboards for sales leadership using Excel pivot tables and charts</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Achievements -->
+  <section style="padding: 80px 0; background: linear-gradient(180deg, rgba(245,158,11,0.02) 0%, transparent 100%);">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <span class="section-label">Impact</span>
+        <h2 style="font-size: 2.5rem; font-weight: 800; letter-spacing: -1px;">Key Achievements</h2>
+        <p style="color: var(--muted); max-width: 600px; margin: 0 auto;">Measurable outcomes from my work as a trainer
+          and data professional.</p>
+      </div>
+      <div class="achievement-grid">
+        <div class="ach-card" data-aos="fade-up" data-aos-delay="0">
+          <span class="ach-icon"><i class="bi bi-people-fill" style="color: var(--primary);"></i></span>
+          <div class="ach-num">100+</div>
+          <div class="ach-label">Students Trained & Mentored</div>
+        </div>
+        <div class="ach-card" data-aos="fade-up" data-aos-delay="100">
+          <span class="ach-icon"><i class="bi bi-graph-up-arrow" style="color: var(--accent);"></i></span>
+          <div class="ach-num">85%</div>
+          <div class="ach-label">Student Course Completion Rate</div>
+        </div>
+        <div class="ach-card" data-aos="fade-up" data-aos-delay="200">
+          <span class="ach-icon"><i class="bi bi-database-fill" style="color: var(--warning);"></i></span>
+          <div class="ach-num">10K+</div>
+          <div class="ach-label">Records Managed & Cleaned</div>
+        </div>
+        <div class="ach-card" data-aos="fade-up" data-aos-delay="300">
+          <span class="ach-icon"><i class="bi bi-clock-history" style="color: var(--secondary);"></i></span>
+          <div class="ach-num">30%</div>
+          <div class="ach-label">Process Time Reduction via Automation</div>
+        </div>
+        <div class="ach-card" data-aos="fade-up" data-aos-delay="400">
+          <span class="ach-icon"><i class="bi bi-kanban-fill" style="color: #ef4444;"></i></span>
+          <div class="ach-num">8+</div>
+          <div class="ach-label">Live Projects Deployed</div>
+        </div>
+        <div class="ach-card" data-aos="fade-up" data-aos-delay="500">
+          <span class="ach-icon"><i class="bi bi-mortarboard-fill" style="color: #ec4899;"></i></span>
+          <div class="ach-num">15+</div>
+          <div class="ach-label">Months of Continuous IT Growth</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Career Path Diagram -->
+  <section style="padding: 80px 0;">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <span class="section-label">Visualization</span>
+        <h2 style="font-size: 2.5rem; font-weight: 800; letter-spacing: -1px;">Career Progression Path</h2>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-10" data-aos="zoom-in">
+          <svg viewBox="0 0 800 300" style="width:100%; height:auto;">
+            <defs>
+              <linearGradient id="pathGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#10b981" />
+                <stop offset="50%" style="stop-color:#00d4ff" />
+                <stop offset="100%" style="stop-color:#7c3aed" />
+              </linearGradient>
+            </defs>
+
+            <!-- Path Line -->
+            <path d="M 100,200 C 200,200 250,100 400,100 C 550,100 600,200 700,200" fill="none" stroke="url(#pathGrad)"
+              stroke-width="4" stroke-linecap="round" />
+
+            <!-- Nodes -->
+            <circle cx="100" cy="200" r="30" fill="#0a0e1a" stroke="#10b981" stroke-width="3" />
+            <text x="100" y="195" text-anchor="middle" fill="#10b981" font-size="10" font-weight="700">B.Sc.</text>
+            <text x="100" y="208" text-anchor="middle" fill="#10b981" font-size="9">CS</text>
+
+            <circle cx="400" cy="100" r="35" fill="#0a0e1a" stroke="#00d4ff" stroke-width="3" />
+            <text x="400" y="95" text-anchor="middle" fill="#00d4ff" font-size="10" font-weight="700">DATA</text>
+            <text x="400" y="108" text-anchor="middle" fill="#00d4ff" font-size="9">OPS</text>
+
+            <circle cx="700" cy="200" r="35" fill="#0a0e1a" stroke="#7c3aed" stroke-width="3" />
+            <text x="700" y="195" text-anchor="middle" fill="#7c3aed" font-size="10" font-weight="700">TRAINER</text>
+            <text x="700" y="208" text-anchor="middle" fill="#7c3aed" font-size="9">DEV</text>
+
+            <!-- Labels -->
+            <text x="100" y="260" text-anchor="middle" fill="#94a3b8" font-size="12">Foundation</text>
+            <text x="100" y="275" text-anchor="middle" fill="#94a3b8" font-size="11">2021</text>
+
+            <text x="400" y="50" text-anchor="middle" fill="#94a3b8" font-size="12">Professional Discipline</text>
+            <text x="400" y="65" text-anchor="middle" fill="#94a3b8" font-size="11">2021-2024</text>
+
+            <text x="700" y="260" text-anchor="middle" fill="#94a3b8" font-size="12">Growth & Impact</text>
+            <text x="700" y="275" text-anchor="middle" fill="#94a3b8" font-size="11">2025-Present</text>
+
+            <!-- Arrow -->
+            <polygon points="680,190 700,200 680,210" fill="#7c3aed" />
+
+            <!-- Future Node -->
+            <circle cx="850" cy="200" r="25" fill="#0a0e1a" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,2" />
+            <text x="850" y="195" text-anchor="middle" fill="#f59e0b" font-size="9" font-weight="700">NEXT</text>
+            <text x="850" y="208" text-anchor="middle" fill="#f59e0b" font-size="8">ROLE</text>
+            <line x1="735" y1="200" x2="825" y2="200" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,4" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <span class="footer-brand">Meghraj Hamade</span>
+          <p class="footer-desc mt-3">Full Stack Developer & Technical Trainer. 100+ students mentored. Pune, India.</p>
+          <div class="mt-4">
+            <a href="#" class="social-glow"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="social-glow"><i class="bi bi-github"></i></a>
+            <a href="#" class="social-glow"><i class="bi bi-twitter-x"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-6">
+          <div class="footer-links">
+            <div class="footer-title">Navigate</div><a href="index.html">Home</a><a href="about.html">About</a><a
+              href="experience.html">Experience</a><a href="projects.html">Projects</a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-6">
+          <div class="footer-links">
+            <div class="footer-title">More</div><a href="skills.html">Skills</a><a
+              href="testimonials.html">Testimonials</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="footer-links">
+            <div class="footer-title">Contact</div><a href="#"><i class="bi bi-geo-alt me-2"></i> Pune,
+              Maharashtra</a><a href="#"><i class="bi bi-envelope me-2"></i> meghraj.hamade@email.com</a><a href="#"><i
+                class="bi bi-phone me-2"></i> +91-XXXXXXXXXX</a>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        <p> 2026 Meghraj Hamade. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 900, once: true, offset: 80 });
+    window.addEventListener('scroll', () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      document.getElementById('scroll-progress').style.width = (winScroll / height) * 100 + '%';
+    });
+  </script>
+</body>
+
+</html>

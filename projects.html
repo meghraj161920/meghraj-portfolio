@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | Meghraj Hamade</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-deep: #0a0e1a;
+      --bg-card: rgba(255, 255, 255, 0.03);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --primary: #00d4ff;
+      --secondary: #7c3aed;
+      --accent: #10b981;
+      --warning: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gradient-1: linear-gradient(135deg, #00d4ff 0%, #7c3aed 100%);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-deep);
+      color: var(--text);
+      padding-top: 80px;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-deep);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 4px;
+    }
+
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: var(--gradient-1);
+      z-index: 9999;
+      width: 0%;
+    }
+
+    .navbar {
+      background: rgba(10, 14, 26, 0.9) !important;
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 1rem 0;
+    }
+
+    .navbar-brand {
+      font-family: 'Space Grotesk';
+      font-weight: 800;
+      font-size: 1.6rem;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-link {
+      color: var(--muted) !important;
+      font-weight: 500;
+      margin: 0 0.4rem;
+      padding: 0.5rem 1rem !important;
+      border-radius: 8px;
+      transition: all 0.3s;
+      font-size: 0.9rem;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--primary) !important;
+      background: rgba(0, 212, 255, 0.1);
+    }
+
+    .page-header {
+      padding: 100px 0 80px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(124, 58, 237, 0.05) 0%, transparent 100%);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .page-header h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -2px;
+      margin-bottom: 1rem;
+    }
+
+    .page-header p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-block;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 1rem;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--glass-border);
+      color: var(--muted);
+      padding: 0.7rem 1.8rem;
+      border-radius: 50px;
+      margin: 0 0.3rem 0.5rem;
+      font-weight: 600;
+      transition: all 0.3s;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--gradient-1);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+    }
+
+    .project-grid-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      overflow: hidden;
+      transition: all 0.4s;
+      height: 100%;
+    }
+
+    .project-grid-card:hover {
+      transform: translateY(-10px) scale(1.01);
+      border-color: rgba(0, 212, 255, 0.3);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    .project-img-top {
+      height: 200px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+    }
+
+    .project-img-top::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, var(--bg-card) 100%);
+    }
+
+    .project-body {
+      padding: 1.8rem;
+    }
+
+    .project-tag {
+      display: inline-block;
+      background: rgba(0, 212, 255, 0.1);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      color: var(--primary);
+      padding: 0.3rem 0.9rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin: 0 0.3rem 0.5rem 0;
+    }
+
+    .project-body h4 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0.8rem 0;
+    }
+
+    .project-body p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .btn-glow {
+      padding: 0.7rem 1.5rem;
+      border-radius: 12px;
+      font-weight: 600;
+      transition: all 0.3s;
+      border: none;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+    }
+
+    .btn-primary-glow {
+      background: var(--gradient-1);
+      color: #fff;
+    }
+
+    .btn-primary-glow:hover {
+      transform: translateY(-2px);
+      color: #fff;
+    }
+
+    .btn-outline-glow {
+      background: transparent;
+      border: 1px solid var(--glass-border);
+      color: var(--text);
+    }
+
+    .btn-outline-glow:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .arch-diagram {
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 1rem;
+      margin-top: 1.2rem;
+    }
+
+    .modal-content {
+      background: var(--bg-deep);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      color: var(--text);
+    }
+
+    .modal-header {
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .modal-footer {
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .btn-close {
+      filter: invert(1);
+    }
+
+    footer {
+      background: rgba(255, 255, 255, 0.02);
+      border-top: 1px solid var(--glass-border);
+      padding: 80px 0 30px;
+      margin-top: 80px;
+    }
+
+    .footer-brand {
+      font-family: 'Space Grotesk';
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .footer-desc {
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 350px;
+    }
+
+    .footer-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-links a {
+      display: block;
+      color: var(--muted);
+      text-decoration: none;
+      margin-bottom: 0.8rem;
+      transition: all 0.3s;
+      font-size: 0.95rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+      transform: translateX(5px);
+    }
+
+    .social-glow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      color: var(--muted);
+      font-size: 1.2rem;
+      margin-right: 0.8rem;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+
+    .social-glow:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(0, 212, 255, 0.3);
+    }
+
+    .copyright {
+      border-top: 1px solid var(--glass-border);
+      margin-top: 60px;
+      padding-top: 30px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="scroll-progress"></div>
+
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">MH.</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="experience.html">Experience</a></li>
+          <li class="nav-item"><a class="nav-link active" href="projects.html">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="skills.html">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="testimonials.html">Testimonials</a></li>
+          <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <h1 data-aos="fade-up">Project Portfolio</h1>
+      <p data-aos="fade-up" data-aos-delay="100">Real-world applications built with modern technologies. Each project
+        solves a real problem and is deployed live.</p>
+    </div>
+  </div>
+
+  <section style="padding: 60px 0;">
+    <div class="container">
+      <!-- Filters -->
+      <div class="text-center mb-5" data-aos="fade-up">
+        <button class="filter-btn active" onclick="filterProjects('all', this)">All Projects</button>
+        <button class="filter-btn" onclick="filterProjects('php', this)">PHP</button>
+        <button class="filter-btn" onclick="filterProjects('django', this)">Django</button>
+        <button class="filter-btn" onclick="filterProjects('fullstack', this)">Full Stack</button>
+        <button class="filter-btn" onclick="filterProjects('api', this)">API</button>
+      </div>
+
+      <div class="row g-4" id="projects-container">
+        <!-- Project 1 -->
+        <div class="col-lg-4 col-md-6 project-item" data-category="php fullstack" data-aos="fade-up">
+          <div class="project-grid-card">
+            <div class="project-img-top"
+              style="background: linear-gradient(135deg, rgba(0,212,255,0.2), rgba(124,58,237,0.2));">
+              <i class="bi bi-kanban" style="color: rgba(255,255,255,0.2);"></i>
+            </div>
+            <div class="project-body">
+              <span class="project-tag">PHP</span><span class="project-tag">MySQL</span><span
+                class="project-tag">Chart.js</span><span class="project-tag">Bootstrap</span>
+              <h4>SaaS Task Management Dashboard</h4>
+              <p>Full-stack admin panel with user authentication, task CRUD, priority management, completion analytics
+                with Chart.js, role-based access control, and CSV export.</p>
+
+              <div class="arch-diagram">
+                <svg viewBox="0 0 280 80" style="width:100%; height:auto;">
+                  <rect x="5" y="10" width="70" height="30" rx="5" fill="rgba(251,191,36,0.1)" stroke="#fbbf24"
+                    stroke-width="1" />
+                  <text x="40" y="30" text-anchor="middle" fill="#fbbf24" font-size="9">Frontend</text>
+                  <rect x="105" y="10" width="70" height="30" rx="5" fill="rgba(16,185,129,0.1)" stroke="#10b981"
+                    stroke-width="1" />
+                  <text x="140" y="30" text-anchor="middle" fill="#10b981" font-size="9">PHP API</text>
+                  <rect x="205" y="10" width="70" height="30" rx="5" fill="rgba(236,72,153,0.1)" stroke="#ec4899"
+                    stroke-width="1" />
+                  <text x="240" y="30" text-anchor="middle" fill="#ec4899" font-size="9">MySQL</text>
+                  <line x1="75" y1="25" x2="105" y2="25" stroke="#334155" stroke-width="1" />
+                  <line x1="175" y1="25" x2="205" y2="25" stroke="#334155" stroke-width="1" />
+                  <rect x="40" y="50" width="200" height="22" rx="5" fill="rgba(0,212,255,0.05)" stroke="#00d4ff"
+                    stroke-width="1" />
+                  <text x="140" y="65" text-anchor="middle" fill="#00d4ff" font-size="8">Auth • CRUD • Charts • RBAC •
+                    Export</text>
+                </svg>
+              </div>
+
+              <div class="mt-3 d-flex gap-2">
+                <a href="#" class="btn-glow btn-primary-glow"><i class="bi bi-eye"></i> Live</a>
+                <a href="#" class="btn-glow btn-outline-glow"><i class="bi bi-github"></i> Code</a>
+                <button class="btn-glow btn-outline-glow ms-auto" data-bs-toggle="modal" data-bs-target="#modal1"><i
+                    class="bi bi-info-circle"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="col-lg-4 col-md-6 project-item" data-category="django fullstack api" data-aos="fade-up"
+          data-aos-delay="100">
+          <div class="project-grid-card">
+            <div class="project-img-top"
+              style="background: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(0,212,255,0.2));">
+              <i class="bi bi-shop" style="color: rgba(255,255,255,0.2);"></i>
+            </div>
+            <div class="project-body">
+              <span class="project-tag">Django</span><span class="project-tag">Python</span><span
+                class="project-tag">SQLite</span><span class="project-tag">Bootstrap</span>
+              <h4>E-Commerce Admin Dashboard</h4>
+              <p>Secure admin dashboard with product management, order tracking, sales analytics, role-based access
+                control, and server-side validation with optimized queries.</p>
+
+              <div class="arch-diagram">
+                <svg viewBox="0 0 280 80" style="width:100%; height:auto;">
+                  <rect x="5" y="10" width="70" height="30" rx="5" fill="rgba(251,191,36,0.1)" stroke="#fbbf24"
+                    stroke-width="1" />
+                  <text x="40" y="30" text-anchor="middle" fill="#fbbf24" font-size="9">Bootstrap</text>
+                  <rect x="105" y="10" width="70" height="30" rx="5" fill="rgba(139,92,246,0.1)" stroke="#8b5cf6"
+                    stroke-width="1" />
+                  <text x="140" y="30" text-anchor="middle" fill="#8b5cf6" font-size="9">Django MVT</text>
+                  <rect x="205" y="10" width="70" height="30" rx="5" fill="rgba(236,72,153,0.1)" stroke="#ec4899"
+                    stroke-width="1" />
+                  <text x="240" y="30" text-anchor="middle" fill="#ec4899" font-size="9">SQLite</text>
+                  <line x1="75" y1="25" x2="105" y2="25" stroke="#334155" stroke-width="1" />
+                  <line x1="175" y1="25" x2="205" y2="25" stroke="#334155" stroke-width="1" />
+                  <rect x="40" y="50" width="200" height="22" rx="5" fill="rgba(0,212,255,0.05)" stroke="#00d4ff"
+                    stroke-width="1" />
+                  <text x="140" y="65" text-anchor="middle" fill="#00d4ff" font-size="8">Products • Orders • Analytics •
+                    RBAC</text>
+                </svg>
+              </div>
+
+              <div class="mt-3 d-flex gap-2">
+                <a href="#" class="btn-glow btn-primary-glow"><i class="bi bi-eye"></i> Live</a>
+                <a href="#" class="btn-glow btn-outline-glow"><i class="bi bi-github"></i> Code</a>
+                <button class="btn-glow btn-outline-glow ms-auto" data-bs-toggle="modal" data-bs-target="#modal2"><i
+                    class="bi bi-info-circle"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="col-lg-4 col-md-6 project-item" data-category="php fullstack" data-aos="fade-up"
+          data-aos-delay="200">
+          <div class="project-grid-card">
+            <div class="project-img-top"
+              style="background: linear-gradient(135deg, rgba(245,158,11,0.2), rgba(239,68,68,0.2));">
+              <i class="bi bi-building" style="color: rgba(255,255,255,0.2);"></i>
+            </div>
+            <div class="project-body">
+              <span class="project-tag">PHP</span><span class="project-tag">jQuery</span><span
+                class="project-tag">MySQL</span>
+              <h4>Business Directory & CRM</h4>
+              <p>Local business listing platform for Pune businesses with admin panel, contact forms, search/filter,
+                photo gallery, and fully responsive mobile design.</p>
+
+              <div class="arch-diagram">
+                <svg viewBox="0 0 280 80" style="width:100%; height:auto;">
+                  <rect x="5" y="10" width="70" height="30" rx="5" fill="rgba(251,191,36,0.1)" stroke="#fbbf24"
+                    stroke-width="1" />
+                  <text x="40" y="30" text-anchor="middle" fill="#fbbf24" font-size="9">jQuery UI</text>
+                  <rect x="105" y="10" width="70" height="30" rx="5" fill="rgba(16,185,129,0.1)" stroke="#10b981"
+                    stroke-width="1" />
+                  <text x="140" y="30" text-anchor="middle" fill="#10b981" font-size="9">PHP Core</text>
+                  <rect x="205" y="10" width="70" height="30" rx="5" fill="rgba(236,72,153,0.1)" stroke="#ec4899"
+                    stroke-width="1" />
+                  <text x="240" y="30" text-anchor="middle" fill="#ec4899" font-size="9">MySQL</text>
+                  <line x1="75" y1="25" x2="105" y2="25" stroke="#334155" stroke-width="1" />
+                  <line x1="175" y1="25" x2="205" y2="25" stroke="#334155" stroke-width="1" />
+                  <rect x="40" y="50" width="200" height="22" rx="5" fill="rgba(0,212,255,0.05)" stroke="#00d4ff"
+                    stroke-width="1" />
+                  <text x="140" y="65" text-anchor="middle" fill="#00d4ff" font-size="8">Search • Filter • Gallery •
+                    Contact</text>
+                </svg>
+              </div>
+
+              <div class="mt-3 d-flex gap-2">
+                <a href="#" class="btn-glow btn-primary-glow"><i class="bi bi-eye"></i> Live</a>
+                <a href="#" class="btn-glow btn-outline-glow"><i class="bi bi-github"></i> Code</a>
+                <button class="btn-glow btn-outline-glow ms-auto" data-bs-toggle="modal" data-bs-target="#modal3"><i
+                    class="bi bi-info-circle"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="col-lg-4 col-md-6 project-item" data-category="django fullstack api" data-aos="fade-up">
+          <div class="project-grid-card">
+            <div class="project-img-top"
+              style="background: linear-gradient(135deg, rgba(16,185,129,0.2), rgba(245,158,11,0.2));">
+              <i class="bi bi-journal-code" style="color: rgba(255,255,255,0.2);"></i>
+            </div>
+            <div class="project-body">
+              <span class="project-tag">Django</span><span class="project-tag">SQLite</span><span
+                class="project-tag">REST API</span>
+              <h4>Learning Management System</h4>
+              <p>Course management platform with student enrollment, progress tracking, assignment submissions,
+                automated grading, and certificate generation.</p>
+
+              <div class="arch-diagram">
+                <svg viewBox="0 0 280 80" style="width:100%; height:auto;">
+                  <rect x="5" y="10" width="70" height="30" rx="5" fill="rgba(251,191,36,0.1)" stroke="#fbbf24"
+                    stroke-width="1" />
+                  <text x="40" y="30" text-anchor="middle" fill="#fbbf24" font-size="9">Templates</text>
+                  <rect x="105" y="10" width="70" height="30" rx="5" fill="rgba(139,92,246,0.1)" stroke="#8b5cf6"
+                    stroke-width="1" />
+                  <text x="140" y="30" text-anchor="middle" fill="#8b5cf6" font-size="9">Django REST</text>
+                  <rect x="205" y="10" width="70" height="30" rx="5" fill="rgba(236,72,153,0.1)" stroke="#ec4899"
+                    stroke-width="1" />
+                  <text x="240" y="30" text-anchor="middle" fill="#ec4899" font-size="9">SQLite</text>
+                  <line x1="75" y1="25" x2="105" y2="25" stroke="#334155" stroke-width="1" />
+                  <line x1="175" y1="25" x2="205" y2="25" stroke="#334155" stroke-width="1" />
+                  <rect x="40" y="50" width="200" height="22" rx="5" fill="rgba(0,212,255,0.05)" stroke="#00d4ff"
+                    stroke-width="1" />
+                  <text x="140" y="65" text-anchor="middle" fill="#00d4ff" font-size="8">Enroll • Track • Submit •
+                    Grade</text>
+                </svg>
+              </div>
+
+              <div class="mt-3 d-flex gap-2">
+                <a href="#" class="btn-glow btn-primary-glow"><i class="bi bi-eye"></i> Live</a>
+                <a href="#" class="btn-glow btn-outline-glow"><i class="bi bi-github"></i> Code</a>
+                <button class="btn-glow btn-outline-glow ms-auto" data-bs-toggle="modal" data-bs-target="#modal4"><i
+                    class="bi bi-info-circle"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 5 -->
+        <div class="col-lg-4 col-md-6 project-item" data-category="php api" data-aos="fade-up" data-aos-delay="100">
+          <div class="project-grid-card">
+            <div class="project-img-top"
+              style="background: linear-gradient(135deg, rgba(236,72,153,0.2), rgba(139,92,246,0.2));">
+              <i class="bi bi-receipt" style="color: rgba(255,255,255,0.2);"></i>
+            </div>
+            <div class="project-body">
+              <span class="project-tag">PHP</span><span class="project-tag">MySQL</span><span
+                class="project-tag">Bootstrap</span>
+              <h4>Invoice & Billing System</h4>
+              <p>Complete billing solution for small businesses with invoice generation, PDF export, client management,
+                payment tracking, and GST calculation.</p>
+
+              <div class="arch-diagram">
+                <svg viewBox="0 0 280 80" style="width:100%; height:auto;">
+                  <rect x="5" y="10" width="70" height="30" rx="5" fill="rgba(251,191,36,0.1)" stroke="#fbbf24"
+                    stroke-width="1" />
+                  <text x="40" y="30" text-anchor="middle" fill="#fbbf24" font-size="9">Bootstrap</text>
+                  <rect x="105" y="10" width="70" height="30" rx="5" fill="rgba(16,185,129,0.1)" stroke="#10b981"
+                    stroke-width="1" />
+                  <text x="140" y="30" text-anchor="middle" fill="#10b981" font-size="9">PHP</text>
+                  <rect x="205" y="10" width="70" height="30" rx="5" fill="rgba(236,72,153,0.1)" stroke="#ec4899"
+                    stroke-width="1" />
+                  <text x="240" y="30" text-anchor="middle" fill="#ec4899" font-size="9">MySQL</text>
+                  <line x1="75" y1="25" x2="105" y2="25" stroke="#334155" stroke-width="1" />
+                  <line x1="175" y1="25" x2="205" y2="25" stroke="#334155" stroke-width="1" />
+                  <rect x="40" y="50" width="200" height="22" rx="5" fill="rgba(0,212,255,0.05)" stroke="#00d4ff"
+                    stroke-width="1" />
+                  <text x="140" y="65" text-anchor="middle" fill="#00d4ff" font-size="8">Invoice • PDF • GST •
+                    Payments</text>
+                </svg>
+              </div>
+
+              <div class="mt-3 d-flex gap-2">
+                <a href="#" class="btn-glow btn-primary-glow"><i class="bi bi-eye"></i> Live</a>
+                <a href="#" class="btn-glow btn-outline-glow"><i class="bi bi-github"></i> Code</a>
+                <button class="btn-glow btn-outline-glow ms-auto" data-bs-toggle="modal" data-bs-target="#modal5"><i
+                    class="bi bi-info-circle"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 6 -->
+        <div class="col-lg-4 col-md-6 project-item" data-category="fullstack" data-aos="fade-up" data-aos-delay="200">
+          <div class="project-grid-card">
+            <div class="project-img-top"
+              style="background: linear-gradient(135deg, rgba(0,212,255,0.2), rgba(16,185,129,0.2));">
+              <i class="bi bi-calendar-event" style="color: rgba(255,255,255,0.2);"></i>
+            </div>
+            <div class="project-body">
+              <span class="project-tag">JavaScript</span><span class="project-tag">PHP</span><span
+                class="project-tag">MySQL</span>
+              <h4>Event Management Portal</h4>
+              <p>College event management system with registration, scheduling, attendee management, email
+                notifications, and admin dashboard for coordinators.</p>
+
+              <div class="arch-diagram">
+                <svg viewBox="0 0 280 80" style="width:100%; height:auto;">
+                  <rect x="5" y="10" width="70" height="30" rx="5" fill="rgba(251,191,36,0.1)" stroke="#fbbf24"
+                    stroke-width="1" />
+                  <text x="40" y="30" text-anchor="middle" fill="#fbbf24" font-size="9">JS + AJAX</text>
+                  <rect x="105" y="10" width="70" height="30" rx="5" fill="rgba(16,185,129,0.1)" stroke="#10b981"
+                    stroke-width="1" />
+                  <text x="140" y="30" text-anchor="middle" fill="#10b981" font-size="9">PHP</text>
+                  <rect x="205" y="10" width="70" height="30" rx="5" fill="rgba(236,72,153,0.1)" stroke="#ec4899"
+                    stroke-width="1" />
+                  <text x="240" y="30" text-anchor="middle" fill="#ec4899" font-size="9">MySQL</text>
+                  <line x1="75" y1="25" x2="105" y2="25" stroke="#334155" stroke-width="1" />
+                  <line x1="175" y1="25" x2="205" y2="25" stroke="#334155" stroke-width="1" />
+                  <rect x="40" y="50" width="200" height="22" rx="5" fill="rgba(0,212,255,0.05)" stroke="#00d4ff"
+                    stroke-width="1" />
+                  <text x="140" y="65" text-anchor="middle" fill="#00d4ff" font-size="8">Register • Schedule • Notify •
+                    Manage</text>
+                </svg>
+              </div>
+
+              <div class="mt-3 d-flex gap-2">
+                <a href="#" class="btn-glow btn-primary-glow"><i class="bi bi-eye"></i> Live</a>
+                <a href="#" class="btn-glow btn-outline-glow"><i class="bi bi-github"></i> Code</a>
+                <button class="btn-glow btn-outline-glow ms-auto" data-bs-toggle="modal" data-bs-target="#modal6"><i
+                    class="bi bi-info-circle"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modals -->
+  <div class="modal fade" id="modal1" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" style="font-weight:700;">SaaS Task Management Dashboard</h5><button type="button"
+            class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p style="color:var(--muted);">Detailed architecture and features of the Task Management Dashboard.</p>
+          <h6 style="color:var(--primary); font-weight:700; margin-top:1.5rem;">Key Features:</h6>
+          <ul style="color:var(--muted);">
+            <li>User registration with email verification</li>
+            <li>Role-based access control (Admin, Manager, User)</li>
+            <li>Task CRUD with priority levels and categories</li>
+            <li>Dashboard analytics with Chart.js (completion rates, overdue tasks)</li>
+            <li>CSV export for reporting</li>
+            <li>Responsive Bootstrap 5 UI</li>
+          </ul>
+          <h6 style="color:var(--primary); font-weight:700; margin-top:1.5rem;">Tech Stack:</h6>
+          <p style="color:var(--muted);">PHP 8.x, MySQL 8.0, JavaScript ES6+, Bootstrap 5, Chart.js, jQuery (minimal)
+          </p>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn-glow btn-outline-glow"
+            data-bs-dismiss="modal">Close</button><a href="#" class="btn-glow btn-primary-glow">View Live</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modal2" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" style="font-weight:700;">E-Commerce Admin Dashboard</h5><button type="button"
+            class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p style="color:var(--muted);">A full-featured e-commerce backend built with Django.</p>
+          <h6 style="color:var(--primary); font-weight:700; margin-top:1.5rem;">Key Features:</h6>
+          <ul style="color:var(--muted);">
+            <li>Product catalog with image upload</li>
+            <li>Order management and status tracking</li>
+            <li>Sales analytics dashboard</li>
+            <li>User management with roles</li>
+            <li>Server-side validation and CSRF protection</li>
+            <li>Query optimization for large datasets</li>
+          </ul>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn-glow btn-outline-glow"
+            data-bs-dismiss="modal">Close</button><a href="#" class="btn-glow btn-primary-glow">View Live</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modal3" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" style="font-weight:700;">Business Directory & CRM</h5><button type="button"
+            class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p style="color:var(--muted);">Local business listing platform designed for Pune small businesses.</p>
+          <h6 style="color:var(--primary); font-weight:700; margin-top:1.5rem;">Key Features:</h6>
+          <ul style="color:var(--muted);">
+            <li>Business profile creation with photo gallery</li>
+            <li>Advanced search and filter by category/location</li>
+            <li>Contact form with email integration</li>
+            <li>Admin panel for business owners</li>
+            <li>Mobile-first responsive design</li>
+            <li>SEO-friendly URL structure</li>
+          </ul>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn-glow btn-outline-glow"
+            data-bs-dismiss="modal">Close</button><a href="#" class="btn-glow btn-primary-glow">View Live</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modal4" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" style="font-weight:700;">Learning Management System</h5><button type="button"
+            class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p style="color:var(--muted);">Built to manage my own training institute's student workflows.</p>
+          <h6 style="color:var(--primary); font-weight:700; margin-top:1.5rem;">Key Features:</h6>
+          <ul style="color:var(--muted);">
+            <li>Student enrollment and batch management</li>
+            <li>Assignment upload and grading system</li>
+            <li>Progress tracking with visual indicators</li>
+            <li>Certificate generation (PDF)</li>
+            <li>REST API for mobile app integration</li>
+          </ul>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn-glow btn-outline-glow"
+            data-bs-dismiss="modal">Close</button><a href="#" class="btn-glow btn-primary-glow">View Live</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modal5" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" style="font-weight:700;">Invoice & Billing System</h5><button type="button"
+            class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p style="color:var(--muted);">Complete billing solution for freelancers and small businesses.</p>
+          <h6 style="color:var(--primary); font-weight:700; margin-top:1.5rem;">Key Features:</h6>
+          <ul style="color:var(--muted);">
+            <li>Invoice generation with auto-increment numbering</li>
+            <li>PDF export using html2pdf.js</li>
+            <li>Client database management</li>
+            <li>Payment status tracking</li>
+            <li>GST calculation and breakdown</li>
+            <li>Dashboard with revenue analytics</li>
+          </ul>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn-glow btn-outline-glow"
+            data-bs-dismiss="modal">Close</button><a href="#" class="btn-glow btn-primary-glow">View Live</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="modal6" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" style="font-weight:700;">Event Management Portal</h5><button type="button"
+            class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p style="color:var(--muted);">College technical fest management system.</p>
+          <h6 style="color:var(--primary); font-weight:700; margin-top:1.5rem;">Key Features:</h6>
+          <ul style="color:var(--muted);">
+            <li>Online event registration</li>
+            <li>Schedule management with calendar view</li>
+            <li>Attendee check-in system</li>
+            <li>Automated email notifications</li>
+            <li>Coordinator admin dashboard</li>
+            <li>Real-time seat availability</li>
+          </ul>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn-glow btn-outline-glow"
+            data-bs-dismiss="modal">Close</button><a href="#" class="btn-glow btn-primary-glow">View Live</a></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <span class="footer-brand">Meghraj Hamade</span>
+          <p class="footer-desc mt-3">Building real projects. Deploying live. Growing daily.</p>
+          <div class="mt-4">
+            <a href="#" class="social-glow"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="social-glow"><i class="bi bi-github"></i></a>
+            <a href="#" class="social-glow"><i class="bi bi-twitter-x"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-6">
+          <div class="footer-links">
+            <div class="footer-title">Navigate</div><a href="index.html">Home</a><a href="about.html">About</a><a
+              href="experience.html">Experience</a><a href="projects.html">Projects</a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-6">
+          <div class="footer-links">
+            <div class="footer-title">More</div><a href="skills.html">Skills</a><a
+              href="testimonials.html">Testimonials</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="footer-links">
+            <div class="footer-title">Contact</div><a href="#"><i class="bi bi-geo-alt me-2"></i> Pune,
+              Maharashtra</a><a href="#"><i class="bi bi-envelope me-2"></i> meghraj.hamade@email.com</a><a href="#"><i
+                class="bi bi-phone me-2"></i> +91-XXXXXXXXXX</a>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        <p> 2026 Meghraj Hamade. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script>
+    AOS.init({ duration: 900, once: true, offset: 80 });
+    window.addEventListener('scroll', () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      document.getElementById('scroll-progress').style.width = (winScroll / height) * 100 + '%';
+    });
+
+    function filterProjects(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.project-item').forEach(item => {
+        if (category === 'all' || item.dataset.category.includes(category)) {
+          item.style.display = 'block';
+          setTimeout(() => { item.style.opacity = '1'; item.style.transform = 'translateY(0)'; }, 50);
+        } else {
+          item.style.opacity = '0';
+          item.style.transform = 'translateY(20px)';
+          setTimeout(() => item.style.display = 'none', 300);
+        }
+      });
+    }
+
+    document.querySelectorAll('a[href="#"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        Swal.fire({ title: 'Coming Soon', text: 'Update this link after deploying your project.', icon: 'info', confirmButtonColor: '#00d4ff', background: '#0a0e1a', color: '#f8fafc' });
+      });
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog | Meghraj Hamade</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-deep: #0a0e1a;
+      --bg-card: rgba(255, 255, 255, 0.03);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --primary: #00d4ff;
+      --secondary: #7c3aed;
+      --accent: #10b981;
+      --warning: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gradient-1: linear-gradient(135deg, #00d4ff 0%, #7c3aed 100%);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-deep);
+      color: var(--text);
+      padding-top: 80px;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-deep);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 4px;
+    }
+
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: var(--gradient-1);
+      z-index: 9999;
+      width: 0%;
+    }
+
+    .navbar {
+      background: rgba(10, 14, 26, 0.9) !important;
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 1rem 0;
+    }
+
+    .navbar-brand {
+      font-family: 'Space Grotesk';
+      font-weight: 800;
+      font-size: 1.6rem;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-link {
+      color: var(--muted) !important;
+      font-weight: 500;
+      margin: 0 0.4rem;
+      padding: 0.5rem 1rem !important;
+      border-radius: 8px;
+      transition: all 0.3s;
+      font-size: 0.9rem;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--primary) !important;
+      background: rgba(0, 212, 255, 0.1);
+    }
+
+    .page-header {
+      padding: 100px 0 80px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.05) 0%, transparent 100%);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .page-header h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -2px;
+      margin-bottom: 1rem;
+    }
+
+    .page-header p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-block;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 1rem;
+    }
+
+    .blog-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      overflow: hidden;
+      transition: all 0.4s;
+      height: 100%;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(245, 158, 11, 0.3);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .blog-img {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .blog-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, var(--bg-card) 100%);
+    }
+
+    .blog-body {
+      padding: 2rem;
+    }
+
+    .blog-meta {
+      display: flex;
+      gap: 1rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .blog-meta span {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .blog-tag {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.2);
+      color: var(--warning);
+      padding: 0.3rem 0.9rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin: 0 0.3rem 0.5rem 0;
+    }
+
+    .blog-body h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      line-height: 1.4;
+    }
+
+    .blog-body p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-glow {
+      padding: 0.7rem 1.5rem;
+      border-radius: 12px;
+      font-weight: 600;
+      transition: all 0.3s;
+      border: none;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary-glow {
+      background: var(--gradient-1);
+      color: #fff;
+    }
+
+    .btn-primary-glow:hover {
+      transform: translateY(-2px);
+      color: #fff;
+    }
+
+    .btn-outline-glow {
+      background: transparent;
+      border: 1px solid var(--glass-border);
+      color: var(--text);
+    }
+
+    .btn-outline-glow:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .featured-post {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      overflow: hidden;
+      margin-bottom: 3rem;
+    }
+
+    .featured-post .row {
+      align-items: center;
+    }
+
+    .featured-img {
+      min-height: 350px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+    }
+
+    .featured-content {
+      padding: 3rem;
+    }
+
+    .featured-content h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .featured-content p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    /* Code blocks */
+    pre[class*="language-"] {
+      background: rgba(0, 0, 0, 0.3) !important;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      font-size: 0.85rem !important;
+    }
+
+    footer {
+      background: rgba(255, 255, 255, 0.02);
+      border-top: 1px solid var(--glass-border);
+      padding: 80px 0 30px;
+      margin-top: 80px;
+    }
+
+    .footer-brand {
+      font-family: 'Space Grotesk';
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .footer-desc {
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 350px;
+    }
+
+    .footer-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-links a {
+      display: block;
+      color: var(--muted);
+      text-decoration: none;
+      margin-bottom: 0.8rem;
+      transition: all 0.3s;
+      font-size: 0.95rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+      transform: translateX(5px);
+    }
+
+    .social-glow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      color: var(--muted);
+      font-size: 1.2rem;
+      margin-right: 0.8rem;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+
+    .social-glow:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(0, 212, 255, 0.3);
+    }
+
+    .copyright {
+      border-top: 1px solid var(--glass-border);
+      margin-top: 60px;
+      padding-top: 30px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="scroll-progress"></div>
+
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">MH.</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="experience.html">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="skills.html">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="testimonials.html">Testimonials</a></li>
+          <li class="nav-item"><a class="nav-link active" href="blog.html">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <h1 data-aos="fade-up">Tech Insights</h1>
+      <p data-aos="fade-up" data-aos-delay="100">Articles, tutorials, and lessons learned from building projects and
+        training 100+ students.</p>
+    </div>
+  </div>
+
+  <section style="padding: 60px 0;">
+    <div class="container">
+      <!-- Featured Post -->
+      <div class="featured-post" data-aos="fade-up">
+        <div class="row g-0">
+          <div class="col-lg-5">
+            <div class="featured-img"
+              style="background: linear-gradient(135deg, rgba(0,212,255,0.2), rgba(124,58,237,0.2));">
+              <i class="bi bi-shield-lock" style="color: rgba(255,255,255,0.2);"></i>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="featured-content">
+              <span class="blog-tag">Security</span><span class="blog-tag">PHP</span><span class="blog-tag">MySQL</span>
+              <div class="blog-meta" style="margin-top:1rem;">
+                <span><i class="bi bi-calendar3"></i> July 8, 2026</span>
+                <span><i class="bi bi-clock"></i> 8 min read</span>
+                <span><i class="bi bi-eye"></i> 1.2k views</span>
+              </div>
+              <h2>Building Secure PHP Applications: A Complete Guide to SQL Injection Prevention</h2>
+              <p>After training 100+ students, I have seen the same vulnerability appear in nearly every beginner
+                project. SQL injection is not just a theoretical threat — it is the most common attack vector in web
+                applications. In this comprehensive guide, I break down prepared statements, input validation, and best
+                practices...</p>
+              <a href="#" class="btn-glow btn-primary-glow"><i class="bi bi-arrow-right"></i> Read Full Article</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Article Grid -->
+      <div class="row g-4">
+        <div class="col-lg-4" data-aos="fade-up">
+          <div class="blog-card">
+            <div class="blog-img"
+              style="background: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(0,212,255,0.2));">
+              <i class="bi bi-diagram-3" style="color: rgba(255,255,255,0.2);"></i>
+            </div>
+            <div class="blog-body">
+              <span class="blog-tag">Architecture</span><span class="blog-tag">Django</span>
+              <div class="blog-meta"><span><i class="bi bi-calendar3"></i> July 1, 2026</span><span><i
+                    class="bi bi-clock"></i> 6 min</span></div>
+              <h3>Understanding MVC vs MVT Architecture in Web Development</h3>
+              <p>Comparing Model-View-Controller and Model-View-Template patterns with real Django and PHP examples from
+                my projects.</p>
+              <a href="#" class="btn-glow btn-outline-glow" style="font-size:0.85rem;"><i class="bi bi-arrow-right"></i>
+                Read More</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="blog-card">
+            <div class="blog-img"
+              style="background: linear-gradient(135deg, rgba(16,185,129,0.2), rgba(245,158,11,0.2));">
+              <i class="bi bi-database" style="color: rgba(255,255,255,0.2);"></i>
+            </div>
+            <div class="blog-body">
+              <span class="blog-tag">Database</span><span class="blog-tag">MySQL</span>
+              <div class="blog-meta"><span><i class="bi bi-calendar3"></i> June 20, 2026</span><span><i
+                    class="bi bi-clock"></i> 5 min</span></div>
+              <h3>Database Normalization: A Practical Guide for Beginners</h3>
+              <p>Breaking down 1NF, 2NF, and 3NF with real-world examples from my Task Management Dashboard project.</p>
+              <a href="#" class="btn-glow btn-outline-glow" style="font-size:0.85rem;"><i class="bi bi-arrow-right"></i>
+                Read More</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="blog-card">
+            <div class="blog-img"
+              style="background: linear-gradient(135deg, rgba(245,158,11,0.2), rgba(239,68,68,0.2));">
+              <i class="bi bi-git" style="color: rgba(255,255,255,0.2);"></i>
+            </div>
+            <div class="blog-body">
+              <span class="blog-tag">DevOps</span><span class="blog-tag">Git</span>
+              <div class="blog-meta"><span><i class="bi bi-calendar3"></i> June 12, 2026</span><span><i
+                    class="bi bi-clock"></i> 4 min</span></div>
+              <h3>Git Workflow for Solo Developers: Branching, Committing, Deploying</h3>
+              <p>A simplified Git workflow I teach my students who are working alone on their first projects.</p>
+              <a href="#" class="btn-glow btn-outline-glow" style="font-size:0.85rem;"><i class="bi bi-arrow-right"></i>
+                Read More</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4" data-aos="fade-up">
+          <div class="blog-card">
+            <div class="blog-img"
+              style="background: linear-gradient(135deg, rgba(236,72,153,0.2), rgba(139,92,246,0.2));">
+              <i class="bi bi-bootstrap" style="color: rgba(255,255,255,0.2);"></i>
+            </div>
+            <div class="blog-body">
+              <span class="blog-tag">CSS</span><span class="blog-tag">Bootstrap</span>
+              <div class="blog-meta"><span><i class="bi bi-calendar3"></i> June 5, 2026</span><span><i
+                    class="bi bi-clock"></i> 5 min</span></div>
+              <h3>Beyond Bootstrap: Customizing Themes Without Breaking the Grid</h3>
+              <p>How to override Bootstrap 5 variables and create custom dark themes while maintaining responsiveness.
+              </p>
+              <a href="#" class="btn-glow btn-outline-glow" style="font-size:0.85rem;"><i class="bi bi-arrow-right"></i>
+                Read More</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="blog-card">
+            <div class="blog-img"
+              style="background: linear-gradient(135deg, rgba(0,212,255,0.2), rgba(16,185,129,0.2));">
+              <i class="bi bi-filetype-py" style="color: rgba(255,255,255,0.2);"></i>
+            </div>
+            <div class="blog-body">
+              <span class="blog-tag">Python</span><span class="blog-tag">Django</span>
+              <div class="blog-meta"><span><i class="bi bi-calendar3"></i> May 28, 2026</span><span><i
+                    class="bi bi-clock"></i> 7 min</span></div>
+              <h3>Deploying Django on PythonAnywhere: The Complete Checklist</h3>
+              <p>Every step I follow to deploy Django projects on PythonAnywhere, from WSGI config to static files.</p>
+              <a href="#" class="btn-glow btn-outline-glow" style="font-size:0.85rem;"><i class="bi bi-arrow-right"></i>
+                Read More</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="blog-card">
+            <div class="blog-img"
+              style="background: linear-gradient(135deg, rgba(239,68,68,0.2), rgba(245,158,11,0.2));">
+              <i class="bi bi-lightbulb" style="color: rgba(255,255,255,0.2);"></i>
+            </div>
+            <div class="blog-body">
+              <span class="blog-tag">Career</span><span class="blog-tag">Teaching</span>
+              <div class="blog-meta"><span><i class="bi bi-calendar3"></i> May 15, 2026</span><span><i
+                    class="bi bi-clock"></i> 6 min</span></div>
+              <h3>From Teaching to Building: Why Every Developer Should Teach</h3>
+              <p>How mentoring 100+ students made me a better developer. The paradox of teaching what you are still
+                learning.</p>
+              <a href="#" class="btn-glow btn-outline-glow" style="font-size:0.85rem;"><i class="bi bi-arrow-right"></i>
+                Read More</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <span class="footer-brand">Meghraj Hamade</span>
+          <p class="footer-desc mt-3">Writing about code, teaching, and the journey of a developer in Pune.</p>
+          <div class="mt-4">
+            <a href="#" class="social-glow"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="social-glow"><i class="bi bi-github"></i></a>
+            <a href="#" class="social-glow"><i class="bi bi-twitter-x"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-6">
+          <div class="footer-links">
+            <div class="footer-title">Navigate</div><a href="index.html">Home</a><a href="about.html">About</a><a
+              href="experience.html">Experience</a><a href="projects.html">Projects</a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-6">
+          <div class="footer-links">
+            <div class="footer-title">More</div><a href="skills.html">Skills</a><a
+              href="testimonials.html">Testimonials</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="footer-links">
+            <div class="footer-title">Contact</div><a href="#"><i class="bi bi-geo-alt me-2"></i> Pune,
+              Maharashtra</a><a href="#"><i class="bi bi-envelope me-2"></i> meghraj.hamade@email.com</a><a href="#"><i
+                class="bi bi-phone me-2"></i> +91-XXXXXXXXXX</a>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        <p> 2026 Meghraj Hamade. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script>
+    AOS.init({ duration: 900, once: true, offset: 80 });
+    window.addEventListener('scroll', () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      document.getElementById('scroll-progress').style.width = (winScroll / height) * 100 + '%';
+    });
+  </script>
+</body>
+
+</html>

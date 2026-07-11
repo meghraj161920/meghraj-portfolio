@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills | Meghraj Hamade</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-deep: #0a0e1a;
+      --bg-card: rgba(255, 255, 255, 0.03);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --primary: #00d4ff;
+      --secondary: #7c3aed;
+      --accent: #10b981;
+      --warning: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gradient-1: linear-gradient(135deg, #00d4ff 0%, #7c3aed 100%);
+      --gradient-2: linear-gradient(135deg, #10b981 0%, #00d4ff 100%);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-deep);
+      color: var(--text);
+      padding-top: 80px;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-deep);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 4px;
+    }
+
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: var(--gradient-1);
+      z-index: 9999;
+      width: 0%;
+    }
+
+    .navbar {
+      background: rgba(10, 14, 26, 0.9) !important;
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 1rem 0;
+    }
+
+    .navbar-brand {
+      font-family: 'Space Grotesk';
+      font-weight: 800;
+      font-size: 1.6rem;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-link {
+      color: var(--muted) !important;
+      font-weight: 500;
+      margin: 0 0.4rem;
+      padding: 0.5rem 1rem !important;
+      border-radius: 8px;
+      transition: all 0.3s;
+      font-size: 0.9rem;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--primary) !important;
+      background: rgba(0, 212, 255, 0.1);
+    }
+
+    .page-header {
+      padding: 100px 0 80px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.05) 0%, transparent 100%);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .page-header h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -2px;
+      margin-bottom: 1rem;
+    }
+
+    .page-header p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-block;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 1rem;
+    }
+
+    .chart-box {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 2rem;
+    }
+
+    .skill-category {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: all 0.4s;
+      height: 100%;
+    }
+
+    .skill-category:hover {
+      border-color: rgba(0, 212, 255, 0.3);
+      transform: translateY(-5px);
+    }
+
+    .skill-category h4 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .skill-category h4 i {
+      font-size: 1.3rem;
+    }
+
+    .skill-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .skill-name {
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .skill-percent {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.9rem;
+      font-family: 'Space Grotesk';
+    }
+
+    .skill-bar-bg {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .skill-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: var(--gradient-1);
+      width: 0%;
+      transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .tool-bubble {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(0, 212, 255, 0.08);
+      border: 1px solid rgba(0, 212, 255, 0.15);
+      color: var(--primary);
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin: 0.3rem;
+      transition: all 0.3s;
+    }
+
+    .tool-bubble:hover {
+      background: rgba(0, 212, 255, 0.2);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0, 212, 255, 0.15);
+    }
+
+    .constellation-svg {
+      width: 100%;
+      height: auto;
+    }
+
+    footer {
+      background: rgba(255, 255, 255, 0.02);
+      border-top: 1px solid var(--glass-border);
+      padding: 80px 0 30px;
+      margin-top: 80px;
+    }
+
+    .footer-brand {
+      font-family: 'Space Grotesk';
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .footer-desc {
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 350px;
+    }
+
+    .footer-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-links a {
+      display: block;
+      color: var(--muted);
+      text-decoration: none;
+      margin-bottom: 0.8rem;
+      transition: all 0.3s;
+      font-size: 0.95rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+      transform: translateX(5px);
+    }
+
+    .social-glow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      color: var(--muted);
+      font-size: 1.2rem;
+      margin-right: 0.8rem;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+
+    .social-glow:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(0, 212, 255, 0.3);
+    }
+
+    .copyright {
+      border-top: 1px solid var(--glass-border);
+      margin-top: 60px;
+      padding-top: 30px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="scroll-progress"></div>
+
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">MH.</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="experience.html">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+          <li class="nav-item"><a class="nav-link active" href="skills.html">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="testimonials.html">Testimonials</a></li>
+          <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <h1 data-aos="fade-up">Technical Skills</h1>
+      <p data-aos="fade-up" data-aos-delay="100">Technologies I use to build, teach, and deploy. Constantly expanding.
+      </p>
+    </div>
+  </div>
+
+  <!-- Charts Section -->
+  <section style="padding: 80px 0;">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-6" data-aos="fade-up">
+          <div class="chart-box">
+            <h4 style="font-weight:700; margin-bottom:1.5rem;"><i class="bi bi-bullseye me-2"
+                style="color:var(--primary);"></i>Skill Proficiency Radar</h4>
+            <canvas id="radarChart"></canvas>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="chart-box">
+            <h4 style="font-weight:700; margin-bottom:1.5rem;"><i class="bi bi-bar-chart-line me-2"
+                style="color:var(--accent);"></i>Proficiency Breakdown</h4>
+            <canvas id="barChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skill Bars -->
+  <section style="padding: 80px 0; background: linear-gradient(180deg, rgba(0,212,255,0.02) 0%, transparent 100%);">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <span class="section-label">Proficiency</span>
+        <h2 style="font-size: 2.5rem; font-weight: 800; letter-spacing: -1px;">Core Competencies</h2>
+        <p style="color: var(--muted); max-width: 600px; margin: 0 auto;">Hands-on experience measured by projects built
+          and concepts taught.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-6" data-aos="fade-up">
+          <div class="skill-category">
+            <h4><i class="bi bi-window-desktop" style="color: var(--warning);"></i> Frontend Development</h4>
+            <div class="skill-row"><span class="skill-name">HTML5 & Semantic Markup</span><span
+                class="skill-percent">95%</span></div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" data-width="95"></div>
+            </div>
+
+            <div class="skill-row"><span class="skill-name">CSS3 & Flexbox/Grid</span><span
+                class="skill-percent">90%</span></div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" data-width="90"></div>
+            </div>
+
+            <div class="skill-row"><span class="skill-name">JavaScript (ES6+)</span><span
+                class="skill-percent">88%</span></div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" data-width="88"></div>
+            </div>
+
+            <div class="skill-row"><span class="skill-name">Bootstrap 5</span><span class="skill-percent">92%</span>
+            </div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" data-width="92"></div>
+            </div>
+
+            <div class="skill-row"><span class="skill-name">React.js (Basic)</span><span
+                class="skill-percent">70%</span></div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" data-width="70"></div>
+            </div>
+
+            <div class="skill-row"><span class="skill-name">Responsive Design</span><span
+                class="skill-percent">90%</span></div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" data-width="90"></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="skill-category">
+            <h4><i class="bi bi-server" style="color: var(--accent);"></i> Backend Development</h4>
+            <div class="skill-row"><span class="skill-name">PHP (Core & OOP)</span><span
+                class="skill-percent">90%</span></div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" data-width="90"></div>
+            </div>
+
+            <div class="skill-row"><span class="skill-name">Python</span><span class="skill-percent">85%</span></div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" data-width="85"></div>
+            </div>
+
+            <div class="skill-row"><span class="skill-name">Django Framework</span><span
+                class="skill-percent">82%</span></div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" data-width="82"></div>
+            </div>
+
+            <div class="skill-row"><span class="skill-name">REST API Design</span><span class="skill-percent">80%</span>
+            </div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" data-width="80"></div>
+            </div>
+
+            <div class="skill-row"><span class="skill-name">Node.js (Basic)</span><span class="skill-percent">65%</span>
+            </div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" data-width="65"></div>
+            </div>
+
+            <div class="skill-row"><span class="skill-name">Authentication & Security</span><span
+                class="skill-percent">78%</span></div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" data-width="78"></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-up">
+          <div class="skill-category">
+            <h4><i class="bi bi-database" style="color: var(--secondary);"></i> Databases</h4>
+            <div class="skill-row"><span class="skill-name">MySQL</span><span class="skill-percent">88%</span></div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" data-width="88"></div>
+            </div>
+
+            <div class="skill-row"><span class="skill-name">SQLite</span><span class="skill-percent">85%</span></div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" data-width="85"></div>
+            </div>
+
+            <div class="skill-row"><span class="skill-name">MongoDB</span><span class="skill-percent">75%</span></div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" data-width="75"></div>
+            </div>
+
+            <div class="skill-row"><span class="skill-name">Database Normalization</span><span
+                class="skill-percent">85%</span></div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" data-width="85"></div>
+            </div>
+
+            <div class="skill-row"><span class="skill-name">Query Optimization</span><span
+                class="skill-percent">80%</span></div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" data-width="80"></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="skill-category">
+            <h4><i class="bi bi-tools" style="color: var(--primary);"></i> Tools & DevOps</h4>
+            <div class="skill-row"><span class="skill-name">Git & GitHub</span><span class="skill-percent">85%</span>
+            </div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" data-width="85"></div>
+            </div>
+
+            <div class="skill-row"><span class="skill-name">VS Code</span><span class="skill-percent">90%</span></div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" data-width="90"></div>
+            </div>
+
+            <div class="skill-row"><span class="skill-name">PythonAnywhere</span><span class="skill-percent">80%</span>
+            </div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" data-width="80"></div>
+            </div>
+
+            <div class="skill-row"><span class="skill-name">cPanel & Shared Hosting</span><span
+                class="skill-percent">75%</span></div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" data-width="75"></div>
+            </div>
+
+            <div class="skill-row"><span class="skill-name">Excel & Data Analysis</span><span
+                class="skill-percent">85%</span></div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" data-width="85"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tools Cloud -->
+  <section style="padding: 80px 0;">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <span class="section-label">Toolkit</span>
+        <h2 style="font-size: 2.5rem; font-weight: 800; letter-spacing: -1px;">Tools & Technologies</h2>
+        <p style="color: var(--muted); max-width: 600px; margin: 0 auto;">The complete stack I work with on a daily
+          basis.</p>
+      </div>
+      <div class="text-center" data-aos="fade-up">
+        <span class="tool-bubble"><i class="bi bi-filetype-html"></i> HTML5</span>
+        <span class="tool-bubble"><i class="bi bi-filetype-css"></i> CSS3</span>
+        <span class="tool-bubble"><i class="bi bi-filetype-js"></i> JavaScript</span>
+        <span class="tool-bubble"><i class="bi bi-bootstrap"></i> Bootstrap</span>
+        <span class="tool-bubble"><i class="bi bi-filetype-php"></i> PHP</span>
+        <span class="tool-bubble"><i class="bi bi-filetype-py"></i> Python</span>
+        <span class="tool-bubble"><i class="bi bi-diagram-2"></i> Django</span>
+        <span class="tool-bubble"><i class="bi bi-database"></i> MySQL</span>
+        <span class="tool-bubble"><i class="bi bi-database-fill"></i> SQLite</span>
+        <span class="tool-bubble"><i class="bi bi-layers"></i> MongoDB</span>
+        <span class="tool-bubble"><i class="bi bi-git"></i> Git</span>
+        <span class="tool-bubble"><i class="bi bi-github"></i> GitHub</span>
+        <span class="tool-bubble"><i class="bi bi-code-square"></i> VS Code</span>
+        <span class="tool-bubble"><i class="bi bi-cloud-upload"></i> PythonAnywhere</span>
+        <span class="tool-bubble"><i class="bi bi-globe"></i> cPanel</span>
+        <span class="tool-bubble"><i class="bi bi-file-spreadsheet"></i> Excel</span>
+        <span class="tool-bubble"><i class="bi bi-diagram-3"></i> REST API</span>
+        <span class="tool-bubble"><i class="bi bi-shield-check"></i> Auth</span>
+        <span class="tool-bubble"><i class="bi bi-phone"></i> Responsive</span>
+        <span class="tool-bubble"><i class="bi bi-bar-chart"></i> Chart.js</span>
+        <span class="tool-bubble"><i class="bi bi-filetype-json"></i> JSON</span>
+        <span class="tool-bubble"><i class="bi bi-ajax"></i> AJAX</span>
+        <span class="tool-bubble"><i class="bi bi-filetype-jsx"></i> jQuery</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skill Constellation -->
+  <section
+    style="padding: 80px 0; background: linear-gradient(180deg, transparent 0%, rgba(124,58,237,0.02) 50%, transparent 100%);">
+    <div class="container">
+      <div class="text-center mb-5" data-aos="fade-up">
+        <span class="section-label">Visualization</span>
+        <h2 style="font-size: 2.5rem; font-weight: 800; letter-spacing: -1px;">Skill Constellation</h2>
+        <p style="color: var(--muted); max-width: 600px; margin: 0 auto;">How my skills interconnect to form a complete
+          full-stack ecosystem.</p>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-11" data-aos="zoom-in">
+          <svg viewBox="0 0 900 500" class="constellation-svg">
+            <defs>
+              <radialGradient id="centerGlow" cx="50%" cy="50%">
+                <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:0.3" />
+                <stop offset="100%" style="stop-color:#00d4ff;stop-opacity:0" />
+              </radialGradient>
+            </defs>
+            <rect x="30" y="20" width="840" height="460" rx="24" fill="rgba(0,212,255,0.02)"
+              stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+
+            <!-- Center -->
+            <circle cx="450" cy="250" r="60" fill="url(#centerGlow)" />
+            <circle cx="450" cy="250" r="40" fill="#0a0e1a" stroke="#00d4ff" stroke-width="3" />
+            <text x="450" y="245" text-anchor="middle" fill="#00d4ff" font-size="12" font-weight="700">FULL</text>
+            <text x="450" y="262" text-anchor="middle" fill="#00d4ff" font-size="12" font-weight="700">STACK</text>
+
+            <!-- Orbiting Skills -->
+            <g opacity="0.85">
+              <circle cx="450" cy="100" r="28" fill="#0a0e1a" stroke="#fbbf24" stroke-width="2" />
+              <text x="450" y="96" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="700">HTML</text>
+              <text x="450" y="108" text-anchor="middle" fill="#fbbf24" font-size="9">CSS</text>
+              <line x1="450" y1="128" x2="450" y2="210" stroke="rgba(0,212,255,0.15)" stroke-width="1" />
+
+              <circle cx="620" cy="140" r="28" fill="#0a0e1a" stroke="#fbbf24" stroke-width="2" />
+              <text x="620" y="136" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="700">JS</text>
+              <text x="620" y="148" text-anchor="middle" fill="#fbbf24" font-size="9">ES6+</text>
+              <line x1="592" y1="155" x2="488" y2="220" stroke="rgba(0,212,255,0.15)" stroke-width="1" />
+
+              <circle cx="700" cy="250" r="28" fill="#0a0e1a" stroke="#10b981" stroke-width="2" />
+              <text x="700" y="246" text-anchor="middle" fill="#10b981" font-size="10" font-weight="700">PHP</text>
+              <text x="700" y="258" text-anchor="middle" fill="#10b981" font-size="9">OOP</text>
+              <line x1="672" y1="250" x2="490" y2="250" stroke="rgba(0,212,255,0.15)" stroke-width="1" />
+
+              <circle cx="620" cy="360" r="28" fill="#0a0e1a" stroke="#7c3aed" stroke-width="2" />
+              <text x="620" y="356" text-anchor="middle" fill="#7c3aed" font-size="10" font-weight="700">PY</text>
+              <text x="620" y="368" text-anchor="middle" fill="#7c3aed" font-size="9">Django</text>
+              <line x1="592" y1="345" x2="488" y2="280" stroke="rgba(0,212,255,0.15)" stroke-width="1" />
+
+              <circle cx="450" cy="400" r="28" fill="#0a0e1a" stroke="#ec4899" stroke-width="2" />
+              <text x="450" y="396" text-anchor="middle" fill="#ec4899" font-size="10" font-weight="700">MySQL</text>
+              <text x="450" y="408" text-anchor="middle" fill="#ec4899" font-size="9">SQLite</text>
+              <line x1="450" y1="372" x2="450" y2="290" stroke="rgba(0,212,255,0.15)" stroke-width="1" />
+
+              <circle cx="280" cy="360" r="28" fill="#0a0e1a" stroke="#8b5cf6" stroke-width="2" />
+              <text x="280" y="356" text-anchor="middle" fill="#8b5cf6" font-size="10" font-weight="700">Git</text>
+              <text x="280" y="368" text-anchor="middle" fill="#8b5cf6" font-size="9">Deploy</text>
+              <line x1="308" y1="345" x2="412" y2="280" stroke="rgba(0,212,255,0.15)" stroke-width="1" />
+
+              <circle cx="200" cy="250" r="28" fill="#0a0e1a" stroke="#f59e0b" stroke-width="2" />
+              <text x="200" y="246" text-anchor="middle" fill="#f59e0b" font-size="10" font-weight="700">API</text>
+              <text x="200" y="258" text-anchor="middle" fill="#f59e0b" font-size="9">REST</text>
+              <line x1="228" y1="250" x2="410" y2="250" stroke="rgba(0,212,255,0.15)" stroke-width="1" />
+
+              <circle cx="280" cy="140" r="28" fill="#0a0e1a" stroke="#ef4444" stroke-width="2" />
+              <text x="280" y="136" text-anchor="middle" fill="#ef4444" font-size="10" font-weight="700">BS</text>
+              <text x="280" y="148" text-anchor="middle" fill="#ef4444" font-size="9">Design</text>
+              <line x1="308" y1="155" x2="412" y2="220" stroke="rgba(0,212,255,0.15)" stroke-width="1" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <span class="footer-brand">Meghraj Hamade</span>
+          <p class="footer-desc mt-3">Continuously learning. Constantly building. 100+ students mentored.</p>
+          <div class="mt-4">
+            <a href="#" class="social-glow"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="social-glow"><i class="bi bi-github"></i></a>
+            <a href="#" class="social-glow"><i class="bi bi-twitter-x"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-6">
+          <div class="footer-links">
+            <div class="footer-title">Navigate</div><a href="index.html">Home</a><a href="about.html">About</a><a
+              href="experience.html">Experience</a><a href="projects.html">Projects</a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-6">
+          <div class="footer-links">
+            <div class="footer-title">More</div><a href="skills.html">Skills</a><a
+              href="testimonials.html">Testimonials</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="footer-links">
+            <div class="footer-title">Contact</div><a href="#"><i class="bi bi-geo-alt me-2"></i> Pune,
+              Maharashtra</a><a href="#"><i class="bi bi-envelope me-2"></i> meghraj.hamade@email.com</a><a href="#"><i
+                class="bi bi-phone me-2"></i> +91-XXXXXXXXXX</a>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        <p> 2026 Meghraj Hamade. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    AOS.init({ duration: 900, once: true, offset: 80 });
+    window.addEventListener('scroll', () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      document.getElementById('scroll-progress').style.width = (winScroll / height) * 100 + '%';
+    });
+
+    // Animate skill bars
+    const skillBars = document.querySelectorAll('.skill-bar-fill');
+    const barObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const width = entry.target.getAttribute('data-width');
+          setTimeout(() => { entry.target.style.width = width + '%'; }, 200);
+          barObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    skillBars.forEach(bar => barObserver.observe(bar));
+
+    // Radar Chart
+    new Chart(document.getElementById('radarChart'), {
+      type: 'radar',
+      data: {
+        labels: ['Frontend', 'Backend', 'Databases', 'Teaching', 'Git/DevOps', 'Problem Solving', 'Communication'],
+        datasets: [{
+          label: 'Current Level',
+          data: [90, 85, 85, 95, 80, 82, 92],
+          backgroundColor: 'rgba(0, 212, 255, 0.15)',
+          borderColor: '#00d4ff',
+          pointBackgroundColor: '#00d4ff',
+          pointBorderColor: '#fff',
+          borderWidth: 2
+        }, {
+          label: 'Target (6 Months)',
+          data: [95, 92, 92, 98, 88, 90, 95],
+          backgroundColor: 'rgba(16, 185, 129, 0.1)',
+          borderColor: '#10b981',
+          pointBackgroundColor: '#10b981',
+          pointBorderColor: '#fff',
+          borderWidth: 2,
+          borderDash: [5, 5]
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          r: {
+            beginAtZero: true, max: 100,
+            grid: { color: 'rgba(255,255,255,0.08)' },
+            angleLines: { color: 'rgba(255,255,255,0.08)' },
+            pointLabels: { color: '#94a3b8', font: { size: 11 } },
+            ticks: { display: false, backdropColor: 'transparent' }
+          }
+        },
+        plugins: { legend: { labels: { color: '#94a3b8' } } }
+      }
+    });
+
+    // Bar Chart
+    new Chart(document.getElementById('barChart'), {
+      type: 'bar',
+      data: {
+        labels: ['HTML/CSS', 'JavaScript', 'PHP', 'Python', 'MySQL', 'Django', 'Bootstrap', 'Git'],
+        datasets: [{
+          label: 'Proficiency %',
+          data: [95, 88, 90, 85, 88, 82, 92, 85],
+          backgroundColor: ['#fbbf24', '#fbbf24', '#10b981', '#10b981', '#ec4899', '#10b981', '#fbbf24', '#8b5cf6'],
+          borderRadius: 6, borderWidth: 0
+        }]
+      },
+      options: {
+        indexAxis: 'y', responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { max: 100, grid: { color: 'rgba(255,255,255,0.08)' }, ticks: { color: '#94a3b8' } },
+          y: { grid: { display: false }, ticks: { color: '#94a3b8', font: { weight: '600' } } }
+        }
+      }
+    });
+  </script>
+</body>
+
+</html>

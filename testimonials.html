@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testimonials | Meghraj Hamade</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-deep: #0a0e1a;
+      --bg-card: rgba(255, 255, 255, 0.03);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --primary: #00d4ff;
+      --secondary: #7c3aed;
+      --accent: #10b981;
+      --warning: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gradient-1: linear-gradient(135deg, #00d4ff 0%, #7c3aed 100%);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-deep);
+      color: var(--text);
+      padding-top: 80px;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-deep);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 4px;
+    }
+
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: var(--gradient-1);
+      z-index: 9999;
+      width: 0%;
+    }
+
+    .navbar {
+      background: rgba(10, 14, 26, 0.9) !important;
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 1rem 0;
+    }
+
+    .navbar-brand {
+      font-family: 'Space Grotesk';
+      font-weight: 800;
+      font-size: 1.6rem;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-link {
+      color: var(--muted) !important;
+      font-weight: 500;
+      margin: 0 0.4rem;
+      padding: 0.5rem 1rem !important;
+      border-radius: 8px;
+      transition: all 0.3s;
+      font-size: 0.9rem;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--primary) !important;
+      background: rgba(0, 212, 255, 0.1);
+    }
+
+    .page-header {
+      padding: 100px 0 80px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.05) 0%, transparent 100%);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .page-header h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -2px;
+      margin-bottom: 1rem;
+    }
+
+    .page-header p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-block;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 1rem;
+    }
+
+    .testi-hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      max-width: 900px;
+      margin: 3rem auto 0;
+    }
+
+    .testi-stat-box {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .testi-stat-box .num {
+      font-family: 'Space Grotesk';
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--warning);
+    }
+
+    .testi-stat-box .lbl {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 0.3rem;
+    }
+
+    .testi-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 2.5rem;
+      transition: all 0.4s;
+      height: 100%;
+    }
+
+    .testi-card:hover {
+      border-color: rgba(0, 212, 255, 0.3);
+      transform: translateY(-8px);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    .testi-quote-icon {
+      font-size: 2.5rem;
+      color: var(--primary);
+      opacity: 0.3;
+      margin-bottom: 1rem;
+    }
+
+    .testi-stars {
+      color: #fbbf24;
+      margin-bottom: 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .testi-text {
+      color: var(--muted);
+      font-style: italic;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+      font-size: 1rem;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .testi-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    .testi-name {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .testi-role {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .testi-batch {
+      display: inline-block;
+      background: rgba(0, 212, 255, 0.1);
+      color: var(--primary);
+      padding: 0.2rem 0.8rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-top: 0.3rem;
+    }
+
+    .impact-banner {
+      background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(124, 58, 237, 0.1));
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      border-radius: 24px;
+      padding: 3rem;
+      text-align: center;
+      margin: 4rem 0;
+    }
+
+    .impact-banner h3 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .impact-banner p {
+      color: var(--muted);
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+      line-height: 1.7;
+    }
+
+    footer {
+      background: rgba(255, 255, 255, 0.02);
+      border-top: 1px solid var(--glass-border);
+      padding: 80px 0 30px;
+      margin-top: 80px;
+    }
+
+    .footer-brand {
+      font-family: 'Space Grotesk';
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: var(--gradient-1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .footer-desc {
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 350px;
+    }
+
+    .footer-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-links a {
+      display: block;
+      color: var(--muted);
+      text-decoration: none;
+      margin-bottom: 0.8rem;
+      transition: all 0.3s;
+      font-size: 0.95rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+      transform: translateX(5px);
+    }
+
+    .social-glow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      color: var(--muted);
+      font-size: 1.2rem;
+      margin-right: 0.8rem;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+
+    .social-glow:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(0, 212, 255, 0.3);
+    }
+
+    .copyright {
+      border-top: 1px solid var(--glass-border);
+      margin-top: 60px;
+      padding-top: 30px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .testi-hero-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="scroll-progress"></div>
+
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">MH.</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="experience.html">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="skills.html">Skills</a></li>
+          <li class="nav-item"><a class="nav-link active" href="testimonials.html">Testimonials</a></li>
+          <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <h1 data-aos="fade-up">Student Voices</h1>
+      <p data-aos="fade-up" data-aos-delay="100">Real feedback from the 100+ students I have trained and mentored in
+        full-stack development.</p>
+
+      <div class="testi-hero-stats" data-aos="fade-up" data-aos-delay="200">
+        <div class="testi-stat-box">
+          <div class="num">100+</div>
+          <div class="lbl">Students Trained</div>
+        </div>
+        <div class="testi-stat-box">
+          <div class="num">4.8</div>
+          <div class="lbl">Average Rating</div>
+        </div>
+        <div class="testi-stat-box">
+          <div class="num">85%</div>
+          <div class="lbl">Completion Rate</div>
+        </div>
+        <div class="testi-stat-box">
+          <div class="num">60+</div>
+          <div class="lbl">Placed in Jobs</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section style="padding: 80px 0;">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4" data-aos="fade-up">
+          <div class="testi-card">
+            <div class="testi-quote-icon"><i class="bi bi-quote"></i></div>
+            <div class="testi-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+            <div class="testi-text">"Meghraj sir made PHP and MySQL so simple. His real-world project approach helped me
+              crack my first developer interview at a Pune startup. Forever grateful for his mentorship!"</div>
+            <div class="testi-author">
+              <div class="testi-avatar" style="background: linear-gradient(135deg, #00d4ff, #7c3aed);">AR</div>
+              <div>
+                <div class="testi-name">Amit R.</div>
+                <div class="testi-role">Junior Developer, Pune</div><span class="testi-batch">PHP Batch 2025</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="testi-card">
+            <div class="testi-quote-icon"><i class="bi bi-quote"></i></div>
+            <div class="testi-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+            <div class="testi-text">"The way he explains MVC architecture and database normalization is unmatched. I
+              went from zero coding knowledge to building my own portfolio in 3 months. Best investment of my time."
+            </div>
+            <div class="testi-author">
+              <div class="testi-avatar" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">SP</div>
+              <div>
+                <div class="testi-name">Sneha P.</div>
+                <div class="testi-role">Freelance Web Developer</div><span class="testi-batch">Full Stack Batch
+                  2025</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="testi-card">
+            <div class="testi-quote-icon"><i class="bi bi-quote"></i></div>
+            <div class="testi-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></div>
+            <div class="testi-text">"His Django classes were practical, not theoretical. We built actual admin panels
+              and APIs. I am now working as a backend developer in Mumbai thanks to his training."</div>
+            <div class="testi-author">
+              <div class="testi-avatar" style="background: linear-gradient(135deg, #ec4899, #8b5cf6);">VK</div>
+              <div>
+                <div class="testi-name">Vikram K.</div>
+                <div class="testi-role">Backend Developer, Mumbai</div><span class="testi-batch">Django Batch
+                  2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4" data-aos="fade-up">
+          <div class="testi-card">
+            <div class="testi-quote-icon"><i class="bi bi-quote"></i></div>
+            <div class="testi-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+            <div class="testi-text">"Sir does not just teach syntax. He teaches problem-solving. His debugging sessions
+              are legendary. He can look at broken code and find the issue in seconds. That skill is priceless."</div>
+            <div class="testi-author">
+              <div class="testi-avatar" style="background: linear-gradient(135deg, #10b981, #00d4ff);">RJ</div>
+              <div>
+                <div class="testi-name">Rahul J.</div>
+                <div class="testi-role">Frontend Developer, Hinjewadi</div><span class="testi-batch">JavaScript Batch
+                  2025</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="testi-card">
+            <div class="testi-quote-icon"><i class="bi bi-quote"></i></div>
+            <div class="testi-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+            <div class="testi-text">"I was struggling with JOINs in MySQL for months. Meghraj sir explained it with a
+              real e-commerce database in one session. Now I write complex queries confidently. Amazing teacher!"</div>
+            <div class="testi-author">
+              <div class="testi-avatar" style="background: linear-gradient(135deg, #fbbf24, #f59e0b);">PK</div>
+              <div>
+                <div class="testi-name">Priya K.</div>
+                <div class="testi-role">Database Analyst, Pune</div><span class="testi-batch">MySQL Batch 2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="testi-card">
+            <div class="testi-quote-icon"><i class="bi bi-quote"></i></div>
+            <div class="testi-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+            <div class="testi-text">"The mock interview sessions he conducted were harder than actual interviews. When I
+              faced real recruiters, I was completely prepared. Landed 3 offers thanks to his prep."</div>
+            <div class="testi-author">
+              <div class="testi-avatar" style="background: linear-gradient(135deg, #ef4444, #ec4899);">AM</div>
+              <div>
+                <div class="testi-name">Aditya M.</div>
+                <div class="testi-role">Full Stack Developer, Remote</div><span class="testi-batch">Placement Prep
+                  2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="impact-banner" data-aos="zoom-in">
+        <h3>Why Students Trust My Training</h3>
+        <p>I do not just teach technologies — I teach how to think like a developer. Every concept is backed by a real
+          project. Every doubt is resolved with patience. Every student is prepared for the job market, not just the
+          classroom. That is why 100+ students have chosen to learn with me, and 60+ have already started their careers
+          in tech.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <span class="footer-brand">Meghraj Hamade</span>
+          <p class="footer-desc mt-3">100+ students trained. Real projects. Real impact. Pune, India.</p>
+          <div class="mt-4">
+            <a href="#" class="social-glow"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="social-glow"><i class="bi bi-github"></i></a>
+            <a href="#" class="social-glow"><i class="bi bi-twitter-x"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-6">
+          <div class="footer-links">
+            <div class="footer-title">Navigate</div><a href="index.html">Home</a><a href="about.html">About</a><a
+              href="experience.html">Experience</a><a href="projects.html">Projects</a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-6">
+          <div class="footer-links">
+            <div class="footer-title">More</div><a href="skills.html">Skills</a><a
+              href="testimonials.html">Testimonials</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="footer-links">
+            <div class="footer-title">Contact</div><a href="#"><i class="bi bi-geo-alt me-2"></i> Pune,
+              Maharashtra</a><a href="#"><i class="bi bi-envelope me-2"></i> meghraj.hamade@email.com</a><a href="#"><i
+                class="bi bi-phone me-2"></i> +91-XXXXXXXXXX</a>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        <p> 2026 Meghraj Hamade. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 900, once: true, offset: 80 });
+    window.addEventListener('scroll', () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      document.getElementById('scroll-progress').style.width = (winScroll / height) * 100 + '%';
+    });
+  </script>
+</body>
+
+</html>
